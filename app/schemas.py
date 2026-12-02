@@ -1,9 +1,6 @@
 from pydantic import BaseModel, Field
 
-
 class HeartInput(BaseModel):
-    """Patient features, matching the columns of data/heart.csv (Kaggle heart disease dataset)."""
-
     age: int = Field(..., ge=1, le=120, description="Age in years")
     sex: int = Field(..., ge=0, le=1, description="1 = male, 0 = female")
     cp: int = Field(..., ge=0, le=3, description="Chest pain type (0-3)")
@@ -27,7 +24,6 @@ class HeartInput(BaseModel):
             }
         }
     }
-
 
 class PredictionOutput(BaseModel):
     heart_disease: bool = Field(..., description="True if the model predicts heart disease")
