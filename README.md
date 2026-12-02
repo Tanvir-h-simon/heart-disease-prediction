@@ -73,14 +73,3 @@ curl -X POST https://heart-disease-prediction-ften.onrender.com/predict \
 ```json
 {"heart_disease": false, "probability": 0.12}
 ```
-
-## Deploy on Render
-
-1. Push this repo to GitHub (including `model/heart_model.joblib`).
-2. On Render, create a **New Web Service**, connect the repo and choose **Docker** as the language.
-3. Leave the root directory empty (the Dockerfile is at the project root).
-4. Render sets the `PORT` variable, and the Dockerfile uses it automatically.
-
-Note: on the free plan the service sleeps after inactivity, so the first request can take up to a minute.
-
-> This project is for learning only. It is not a medical diagnostic tool.
